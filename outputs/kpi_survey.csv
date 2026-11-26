@@ -1,0 +1,5 @@
+metric,numerator,denominator,share
+both_low_all,128,1603,0.07985028072364
+low_conf_given_low_easy,128,419,0.30548926014319
+low_easy_given_low_conf,128,140,0.91428571428571
+high_easy_given_neutral_conf,23,226,0.10176991150442

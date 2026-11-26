@@ -1,0 +1,5 @@
+video,tagline,real_choice_rate,respondents,chose_best,choice_rate,lookup_rc,absolute_gap,data_label
+Baseline,No taglines,0.42506142506142,1270464,540762,0.42564134048662,0,0.0005799154252,SYNTHETIC performance test only
+Baseline,Superfluous taglines,0.36802030456852,1228149,452881,0.36875086003408,0,0.00073055546555,SYNTHETIC performance test only
+Implemental,No taglines,0.64987405541561,1239115,804550,0.64929405261012,0,0.00058000280548,SYNTHETIC performance test only
+Implemental,Superfluous taglines,0.51111111111111,1262272,645974,0.51175499416924,0,0.00064388305813,SYNTHETIC performance test only

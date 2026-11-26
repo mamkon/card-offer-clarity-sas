@@ -1,0 +1,2 @@
+row_count,source_variables,unique_resp_id,missing_resp_id,duplicate_resp_id_rows,missing_ages,ages_over_100,flagged_ages,valid_ages_for_statistics,overall_chosedom_count,missing_chosedom,invalid_nonmissing_chosedom
+1603,68,1603,0,0,3,1,4,1599,783,0,0

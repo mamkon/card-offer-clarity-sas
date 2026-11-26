@@ -1,0 +1,147 @@
+# Card Offer Clarity: KPI Reporting and Discrepancy Review
+
+**Decision:** fund the explainer video with a recap and remove taglines that add no information; use one message for all income groups.  
+**Evidence:** the recap video raised correct choices from 42.5% to 65.0%; taglines lowered correct choices overall (p = 0.0001); income showed no relationship (p = 0.97).  
+**Validation:** four errors in the 2024 analysis were verified against the original SAS code and traced to their causes, including a wrong income recommendation.
+
+Portfolio case study for Mamkon Mercy Oyeleke, Data Analytics & Business Intelligence Consultant.
+
+First analyzed in a 2024 George Brown College group project; rebuilt independently in 2026.
+
+## Illustrative scenario
+
+**Fictional scenario:** a regional bank's Personal & Business Banking card team needs clearer offer pages. The decision is whether to fund a recap video, remove uninformative taglines, and tailor its message by income. The study participants are not customers of this fictional bank.
+
+## Situation
+
+The 2024 course analysis needed a reporting-quality review before the fictional card team could use its conclusions. The workbook contains 1,603 respondents and 68 variables, with three missing ages and one age recorded as 200. The review focused on how denominator errors changed the business recommendation.
+
+## Task
+
+Give the card team a defensible decision: define the KPIs, correct misleading comparisons, reconcile the results, and prepare reporting inputs. Demonstrate SAS processing on five million synthetic rows while keeping the real experimental evidence separate.
+
+## Action
+
+- Defined reporting populations and denominators before coding; retained every respondent and flagged age issues.
+- Automated five grouped KPI tables in SAS and stopped processing if exact counts failed to reconcile.
+- Tested the video and tagline results, including their interaction, and independently checked the analysis in Python.
+- Rebuilt four survey shares using explicit numerators and denominators; verified the discrepancies against the 2024 SAS code and analysis notes and traced four error types to their decision effects.
+- Processed five million synthetic rows with seed 2026 using KEEP=, indexes with WHERE, PROC SUMMARY NWAY, a hash lookup, and FULLSTIMER. Required all compared rates to stay within one percentage point of the real rates.
+- Exported 15 aggregate CSVs and designed Power BI measures and pages. Dashboard implementation remains pending.
+
+## Result
+
+| Measure | Validated result |
+| --- | --- |
+| Source population | 1,603 rows; 1,603 unique IDs; 68 source variables |
+| Age quality | 3 missing ages; 1 age over 100; all respondents retained |
+| Overall correct-choice rate | 783/1603 = 48.8% |
+| Card holding rate | 1193/1603 = 74.4% |
+| Plain video (Baseline), no taglines | 173/407 = 42.5% |
+| Plain video, superfluous taglines | 145/394 = 36.8% |
+| Recap video (Implemental), no taglines | 258/397 = 65.0% |
+| Recap video, superfluous taglines | 207/405 = 51.1% |
+| Video association | Pearson chi-square p = 2.4673e-13 |
+| Overall tagline association | Pearson chi-square p = 0.0001306 |
+| Income association | Pearson chi-square p = 0.9697; no evidence of an overall relationship |
+| Card holding and choice | Holders 46.4%; nonholders 55.9%; Pearson chi-square p = 0.0010; association only |
+| Both survey scores low | 128/1603 = 8.0% |
+| Low confidence given low easiness | 128/419 = 30.5% |
+| Low easiness given low confidence | 128/140 = 91.4% |
+| High easiness given neutral confidence | 23/226 = 10.2% |
+| Synthetic processing check | 5,000,000 rows; all compared rates within one percentage point; no new evidence |
+
+Taglines reduced correct choices overall (p = 0.0001); within the plain-video group alone the effect was not significant (p = 0.099).
+
+The overall p-value is Pearson; the plain-video p-value is a logistic Wald test. The interaction p-value is approximately 0.101, so a difference in tagline effects between video groups was not established. See [methods and provenance](docs/methods_and_provenance.md).
+
+The final SAS run had no execution errors or warnings. FULLSTIMER recorded 1.42 seconds for synthetic-table creation and 2.77 seconds for index construction. [Execution evidence](docs/sas_run_evidence.md) records the environment and measurement limits.
+
+## Discrepancies
+
+The [discrepancy review](docs/discrepancy_review.md) traces the reported errors to denominator and interpretation problems:
+
+- Sex percentages described the composition of best-card choosers rather than accuracy within each sex.
+- Income percentages were suppressed, and the analysis notes nevertheless claimed an income advantage. The recommendation to target lower-income customers was unsupported by these data.
+- The reported 30.6% joint survey share used a conditional denominator. The joint share is 8.0%. The 30.6% versus 30.5% difference is resolved as double rounding: 128/419 is approximately 30.549%, which rounds directly to 30.5%; first rounding to 30.55% and then to one decimal gives 30.6%.
+- Filtering on both survey conditions produced a mechanical 100%; the intended conditional share is 23/226 = 10.2%.
+- Treatment bars used a grand-total share rather than success within each treatment cell.
+
+## Recommendation
+
+Fund the recap video, remove taglines that add no information, and use one message across income groups. Re-test with real customers, confirm costs and customer outcomes, and track the correct-choice rate after launch before claiming a commercial return.
+
+Existing cardholders' lower observed accuracy is an association. Clearer side-by-side comparisons for customers switching cards are a hypothesis to test; neither switching status nor that mechanism was measured.
+
+## Limitations
+
+- US online participants, not bank customers.
+- A single choice moment, with no long-term usage, fees paid, retention, or conversion outcomes.
+- Both video groups watched a video; this does not test video versus no video.
+- Self-reported survey items.
+- Card holding, sex, and income were not randomized; associations do not establish causes.
+- No significant income association does not prove equivalence or exclude every subgroup interaction.
+- Source review verifies code and analysis notes; the historical rendered report was not inspected. See [provenance details](docs/methods_and_provenance.md).
+- Synthetic resampling adds no evidence and does not reproduce a multi-source enterprise warehouse.
+- Power BI measures and the page plan are authored but have not run in Power BI Desktop.
+
+## How to run in SAS Studio
+
+1. Use SAS OnDemand for Academics and open SAS Studio.
+2. Upload the supplied workbook to your SAS home folder as `credit card project.xlsx`, preserving spaces.
+3. Open `sas/run_stage_03_studio.sas`. Replace the placeholder in `%let project_root=/home/your_sas_user_id; /* change before running */` with your SAS home directory in your private execution copy. Keep the repository version generic.
+4. Run the entire program. It reruns Stages 1-2 before the Stage 3 survey, synthetic test, and exports. Allow enough WORK disk space for five million rows and indexes.
+5. Review the log for source PASS, reconciliation, survey PASS, synthetic performance PASS, synthetic survey PASS, convergence, and no execution errors. Do not infer success solely from an export note.
+6. Save results and log as HTML. Download the 15 aggregate CSV files from the SAS server's outputs folder into this repository's outputs folder. This checkout includes the saved HTML evidence and all 15 downloaded, validated SAS CSVs.
+7. For independent verification, install `requirements.txt` in your Python environment, then run `python python/verify_kpis.py` from the repository root.
+8. Follow `powerbi/page_plan.md` and use `powerbi/measures.dax`. Build decision pages from whitelisted aggregate CSVs only. The supplied discrepancy CSV contains review metadata; exclude synthetic CSVs from decision visuals.
+
+Raw data belong in ignored `data/raw/credit_card_project.xlsx` for Python and the separate-file SAS import workflow. For separate SAS programs, set the repository root in `sas/01_import_quality.sas` and run `01` through `07` in order in one session. Never commit the raw workbook, respondent-level datasets, real account paths, or SAS project files.
+
+## Workflow and files
+
+```mermaid
+flowchart TD
+    A[docs/kpi_definitions.md] --> B[sas/01_import_quality.sas]
+    B --> C[sas/02_kpis.sas]
+    C --> D[sas/03_reconcile.sas]
+    D --> E[sas/04_significance.sas]
+    D --> F[sas/05_survey_items.sas]
+    E --> G[sas/06_enterprise_scale.sas: SYNTHETIC]
+    F --> G
+    G --> H[sas/07_export.sas: aggregate CSVs]
+    H --> I[powerbi/page_plan.md and measures.dax]
+    J[python/verify_kpis.py] --> K[Independent real-data checks]
+    K --> L[docs/discrepancy_review.md]
+    E --> L
+    F --> L
+    L --> M[Recommendation and limitations]
+    N[docs/sas_run_evidence.md] --> M
+```
+
+| File or directory | Purpose |
+| --- | --- |
+| docs/kpi_definitions.md | Population, denominators, tests, synthetic tolerance, and export rules |
+| sas/01_import_quality.sas through 07_export.sas | Modular SAS pipeline |
+| sas/run_stage_01_02_studio.sas | Combined Stages 1-2 program |
+| sas/run_stage_03_studio.sas | Combined program through Stage 3 |
+| python/verify_kpis.py | Independent counts, grouped KPIs, tests, logistic model, and survey checks |
+| docs/sas_run_evidence.md | Execution evidence and measured timings |
+| docs/discrepancy_review.md | Existing-report validation and decision effects |
+| docs/methods_and_provenance.md | Statistical interpretation, source attribution, and environment limits |
+| outputs/stage_03_sas_results.html | Saved SAS results |
+| outputs/stage_03_sas_log.html | Shared execution log with generic account placeholders |
+| outputs/discrepancy_review.csv | Aggregate review metadata for the discrepancy page |
+| powerbi/measures.dax | Measures with denominator and filter safeguards |
+| powerbi/page_plan.md | CSV model, pages, and required Power BI checks |
+| requirements.txt | Python dependencies |
+
+## Tools
+
+SAS Studio in SAS OnDemand for Academics; SAS DATA steps, PROC SQL, PROC FREQ, PROC LOGISTIC, PROC SUMMARY, indexes, hash objects, and FULLSTIMER; Python with pandas, NumPy, SciPy, statsmodels, and openpyxl; Power BI/DAX design. SAS Enterprise Guide and Power BI Desktop execution are not claimed.
+
+## Reference
+
+Carlin, Jiang, and Spiller (2017). *Millennial-Style Learning: Search Intensity, Decision Making, and Information Sharing*. Management Science. https://doi.org/10.1287/mnsc.2016.2689.
+
+Workbook supplied through a George Brown College course. Raw-data redistribution rights have not been established; the workbook is excluded from Git. No real bank is named. No deployment, commercial impact, or stakeholder adoption is claimed.

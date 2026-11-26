@@ -1,0 +1,5 @@
+video,tagline,respondents,chose_best,choice_rate
+Baseline,No taglines,407,173,0.42506142506142
+Baseline,Superfluous taglines,394,145,0.36802030456852
+Implemental,No taglines,397,258,0.64987405541561
+Implemental,Superfluous taglines,405,207,0.51111111111111

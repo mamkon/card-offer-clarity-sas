@@ -1,0 +1,64 @@
+// Create these measures in Power BI Desktop using the model in page_plan.md.
+// All inputs come from aggregate outputs/*.csv. No raw workbook or synthetic data.
+// choice_kpis appends five CSV tables with an explicit breakdown column.
+// Require exactly one breakdown to avoid counting the same population five times.
+
+Correct Choice Rate =
+IF (
+    HASONEVALUE ( choice_kpis[breakdown] ),
+    DIVIDE (
+        SUM ( choice_kpis[chose_best] ),
+        SUM ( choice_kpis[respondents] )
+    ),
+    BLANK ()
+)
+
+// Compare video versions within the current tagline context.
+// If neither tagline is selected, this compares the pooled video rates.
+// Return blank for demographic pages, where treatment cross-tabs are unavailable.
+Lift vs Baseline (percentage points) =
+VAR IsTreatment = SELECTEDVALUE ( choice_kpis[breakdown] ) = "treatment"
+VAR CurrentRate = [Correct Choice Rate]
+VAR BaselineRate =
+    CALCULATE (
+        [Correct Choice Rate],
+        REMOVEFILTERS ( choice_kpis[video] ),
+        choice_kpis[video] = "Baseline"
+    )
+RETURN
+    IF (
+        IsTreatment && NOT ISBLANK ( CurrentRate ) && NOT ISBLANK ( BaselineRate ),
+        100 * ( CurrentRate - BaselineRate ),
+        BLANK ()
+    )
+
+// Overall population only. No demographic/treatment slicing is supported by this CSV.
+Card Holding Rate =
+DIVIDE (
+    SUM ( kpi_overall[card_holders] ),
+    SUM ( kpi_overall[respondents] )
+)
+
+Respondents =
+IF (
+    HASONEVALUE ( choice_kpis[breakdown] ),
+    SUM ( choice_kpis[respondents] ),
+    BLANK ()
+)
+
+Chose Best =
+IF (
+    HASONEVALUE ( choice_kpis[breakdown] ),
+    SUM ( choice_kpis[chose_best] ),
+    BLANK ()
+)
+
+Survey Share =
+IF (
+    HASONEVALUE ( kpi_survey[metric] ),
+    DIVIDE ( SUM ( kpi_survey[numerator] ), SUM ( kpi_survey[denominator] ) ),
+    BLANK ()
+)
+
+// Format Correct Choice Rate, Card Holding Rate, Survey Share as 0.0%.
+// Format lift as 0.0 "pp" (not percentage format); counts as #,0.

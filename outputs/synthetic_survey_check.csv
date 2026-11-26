@@ -1,0 +1,5 @@
+data_label,metric,numerator,denominator,share,real_share,absolute_gap
+SYNTHETIC performance test only,both_low_all,399282,5000000,0.0798564,0.07985028072364,6.1192763568251E-6
+SYNTHETIC performance test only,high_easy_given_neutral_conf,71936,705220,0.1020050480701,0.10176991150442,0.00023513656568
+SYNTHETIC performance test only,low_conf_given_low_easy,399282,1305615,0.3058190967475,0.30548926014319,0.00032983660431
+SYNTHETIC performance test only,low_easy_given_low_conf,399282,436742,0.91422853767212,0.91428571428571,0.00005717661358

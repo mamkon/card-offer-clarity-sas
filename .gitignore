@@ -1,0 +1,10 @@
+/data/raw/
+__pycache__/
+*.py[cod]
+.venv/
+*.sas7bdat
+*.sas7bndx
+*.log
+*.lst
+*.egp
+Thumbs.db
