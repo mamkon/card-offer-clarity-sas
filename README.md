@@ -59,7 +59,7 @@ The final SAS run had no execution errors or warnings. FULLSTIMER recorded 1.42 
 
 ## Power BI dashboard
 
-A seven-page report for the credit card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
+A seven-page report for the credit card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf). An [interactive web version](https://mamkon.github.io/card-offer-clarity/dashboard/) mirrors it with the same aggregate numbers.
 
 | Page | The question it answers |
 | --- | --- |
@@ -200,6 +200,7 @@ flowchart TD
 | sas/run_stage_03_studio.sas | Combined program through Stage 3 |
 | python/verify_kpis.py | Independent counts, grouped KPIs, tests, logistic model, and survey checks |
 | python/segment_analysis.py | Age and gender tests, and the recap video's effect within each customer group (interaction tests) |
+| python/build_dashboard_data.py | Builds the aggregate data file for the [interactive web dashboard](https://mamkon.github.io/card-offer-clarity/dashboard/); one customer group at a time, totals must reconcile to 783 of 1,603 |
 | docs/sas_run_evidence.md | Execution evidence and measured timings |
 | docs/discrepancy_review.md | Existing-report validation and decision effects |
 | docs/methods_and_provenance.md | Statistical interpretation, source attribution, and environment limits |
