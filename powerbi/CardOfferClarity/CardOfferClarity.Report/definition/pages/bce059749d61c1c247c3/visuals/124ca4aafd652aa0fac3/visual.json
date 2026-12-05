@@ -492,5 +492,65 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a99e6c3674e597aa1672",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Video"
+              }
+            },
+            "Property": "Video"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "778d724868c245a31b43",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Tagline"
+              }
+            },
+            "Property": "Tagline"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "d3d422c0f9e5cb4b02ba",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Respondents"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "82dd7c2a09f2e0b44c65",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Correct-choice rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
