@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Value per customer needed to break even'"
+                  "Value": "'Value per Customer Needed to Break Even'"
                 }
               }
             },

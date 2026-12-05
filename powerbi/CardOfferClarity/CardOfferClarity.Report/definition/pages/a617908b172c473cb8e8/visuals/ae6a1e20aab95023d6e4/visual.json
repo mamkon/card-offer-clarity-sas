@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median age'"
+                  "Value": "'Median Age'"
                 }
               }
             },

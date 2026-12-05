@@ -303,7 +303,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Which card each group picked (each bar = 100% of its group)'"
+                  "Value": "'Which Card Each Group Picked (Each Bar = 100% of the Group)'"
                 }
               }
             },

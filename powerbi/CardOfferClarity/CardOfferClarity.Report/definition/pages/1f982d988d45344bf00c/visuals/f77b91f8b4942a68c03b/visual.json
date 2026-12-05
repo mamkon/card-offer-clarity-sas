@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Teal = above overall  ·  red = below  ·  grey = within 2 pts  ·  associations only",
+                    "value": "Teal = above overall  ·  red = below  ·  grey = within 2 pts  ·  associations only  ·  binary gender",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",

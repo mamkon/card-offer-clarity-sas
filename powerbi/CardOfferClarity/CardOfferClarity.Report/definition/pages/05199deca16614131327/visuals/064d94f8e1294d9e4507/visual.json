@@ -189,7 +189,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Does the value created beat the video cost?'"
+                  "Value": "'Does the Value Created Beat the Video Cost?'"
                 }
               }
             },

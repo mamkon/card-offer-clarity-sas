@@ -403,7 +403,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Current cardholders choose correctly less often (46.4% vs 55.9%)'"
+                  "Value": "'Current Cardholders Choose Correctly Less Often (46.4% vs 55.9%)'"
                 }
               }
             },

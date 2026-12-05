@@ -19,7 +19,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "What to fix on the offer page",
+                    "value": "Key Takeaways",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
@@ -32,10 +32,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "\"APR can change\" was the most common mistake: 24.8% of everyone. Make variable rates impossible to miss.",
+                    "value": "The costliest terms are the easiest to miss. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "The most common mistake (24.8% of everyone) was picking a card whose APR, the yearly interest rate charged on unpaid balances, can rise after sign-up.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
                       "color": "#3D2B1F"
                     }
                   }
@@ -44,10 +53,19 @@
               {
                 "textRuns": [
                   {
-                    "value": "Taglines pushed people toward the high activation fee card: 7.9% to 13.2% with the plain video, 7.3% to 11.9% with the recap video.",
+                    "value": "Taglines steered people toward fees. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "More people chose the card with a high activation fee (a one-time charge to open the card): 7.9% to 13.2% with the plain video, 7.3% to 11.9% with the recap video.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
                       "color": "#3D2B1F"
                     }
                   }
@@ -56,10 +74,40 @@
               {
                 "textRuns": [
                   {
-                    "value": "Wrong choosers still felt fairly confident (4.6 of 7 vs 5.3 for correct choosers), so people may not know they chose badly.",
+                    "value": "Wrong choosers still felt confident. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "They rated their confidence 4.6 out of 7, against 5.3 for correct choosers, so many customers may not realise they chose badly.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "What to change: ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "show rate changes and fees side by side, in plain words, on the offer page.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
                       "color": "#3D2B1F"
                     }
                   }

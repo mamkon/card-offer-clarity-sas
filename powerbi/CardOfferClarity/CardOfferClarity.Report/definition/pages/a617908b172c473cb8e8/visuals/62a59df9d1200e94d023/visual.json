@@ -154,7 +154,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Totals reconcile to source'"
+                  "Value": "'Totals Reconcile to Source'"
                 }
               }
             },

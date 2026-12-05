@@ -159,7 +159,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net value after the video cost'"
+                  "Value": "'Net Value After the Video Cost'"
                 }
               }
             },

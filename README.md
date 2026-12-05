@@ -63,11 +63,11 @@ A five-page report for the card team, saved as a Power BI project in [`powerbi/C
 
 | Page | The question it answers |
 | --- | --- |
-| 1. Executive summary | Does the recap video help customers pick the best card, and what should we do? |
-| 2. Why customers chose wrong | Which card terms do people miss? |
-| 3. Business impact (what-if) | Under our own assumptions, is the video worth its cost? |
-| 4. Who chooses well | Do some customer groups need extra help? |
-| 5. Data quality | Can we trust these numbers? |
+| 1. Executive Summary | Does the recap video help customers pick the best card, and what should we do? Includes a short case analysis of how customers choose a card. |
+| 2. Why Customers Pick the Wrong Card | Which card terms do people miss? Key takeaways explain APR and fees in plain words. |
+| 3. Business Impact (What-If) | Under our own assumptions, is the video worth its cost? |
+| 4. Who Chooses Well | Do some customer groups need extra help? |
+| 5. Data Quality | Can we trust these numbers? |
 
 Every chart title states the finding, so a reader can skim the titles alone and get the story.
 

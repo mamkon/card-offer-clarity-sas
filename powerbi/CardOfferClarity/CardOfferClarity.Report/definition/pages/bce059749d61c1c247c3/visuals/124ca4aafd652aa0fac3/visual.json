@@ -6,7 +6,7 @@
     "y": 252,
     "z": 9000,
     "height": 360,
-    "width": 1232,
+    "width": 760,
     "tabOrder": 9000
   },
   "visual": {
@@ -415,7 +415,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'The recap video lifts correct choices; extra taglines pull them down'"
+                  "Value": "'The Recap Video Lifts Correct Choices; Extra Taglines Pull Them Down'"
                 }
               }
             },
