@@ -59,17 +59,35 @@ The final SAS run had no execution errors or warnings. FULLSTIMER recorded 1.42 
 
 ## Power BI dashboard
 
-A five-page report for the card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
+A six-page report for the credit card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
 
 | Page | The question it answers |
 | --- | --- |
-| 1. Executive Summary | Does the recap video help customers pick the best card, and what should we do? Includes a short case analysis of how customers choose a card. |
-| 2. Why Customers Pick the Wrong Card | Which card terms do people miss? Key takeaways explain APR and fees in plain words. |
+| 1. Executive Summary | Does the recap video help customers pick the best credit card, and what should we do? Includes a short case analysis of how customers choose a credit card. |
+| 2. Why Customers Pick the Wrong Credit Card | Which card terms do people miss? Key takeaways explain APR and fees in plain words. |
 | 3. Business Impact (What-If) | Under our own assumptions, is the video worth its cost? |
 | 4. Who Chooses Well | Do some customer groups need extra help? |
 | 5. Data Quality | Can we trust these numbers? |
+| 6. Decision and Next Steps | What exactly are leaders approving, how will success be measured, and what is still unknown? |
 
 Every chart title states the finding, so a reader can skim the titles alone and get the story.
+
+### What executives will want to know before approving
+
+The analysis shows what happened in the experiment; page 6 answers what leaders will ask next.
+
+| Question | Status | Answer, or how the pilot answers it |
+| --- | --- | --- |
+| Does it work? | Answered | In the experiment, correct choices rose from 42.5% to 65.0%. |
+| Who needs it most? | Answered | Current cardholders (46.4% vs 55.9%). Start with customers switching cards. |
+| What does it cost, and when does it pay back? | Partly | Break-even is $22.24 per right-fit customer at planning values; finance must confirm real costs and value. |
+| What happens if we do nothing? | Partly | Wrong choosers feel confident, which can surface later as complaints, early closures and questions about fair disclosure. |
+| Will it work for our customers? | Open | Participants were US online respondents. A pilot tests real applicants. |
+| Will clearer offers reduce sign-ups? | Open | Not measured. The pilot tracks applications weekly, with a stop rule. |
+| Does the effect last? | Open | One choice moment only. The pilot tracks 90-day outcomes. |
+| Is it compliant and accessible? | Open | Legal review of the video wording, plus captions, a transcript and a French version. |
+
+**The ask on page 6:** a 90-day live test of the recap video on the online credit card application page (half of applicants see it), with a scorecard for right-fit choices, completed applications, complaints and early closures, and calls about rates and fees. Targets are proposals for finance and product to confirm.
 
 ### How to read the visuals
 
