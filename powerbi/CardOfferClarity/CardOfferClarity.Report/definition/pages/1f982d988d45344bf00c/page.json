@@ -4,5 +4,11 @@
   "displayName": "4. Who Chooses Well",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "pageBinding": {
+    "name": "d3c55d7d22e5f73ba87c",
+    "type": "Default",
+    "parameters": [],
+    "referenceScope": "CrossReport"
+  }
 }

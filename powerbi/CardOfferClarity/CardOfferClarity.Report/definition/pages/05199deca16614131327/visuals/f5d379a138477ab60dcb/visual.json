@@ -32,47 +32,75 @@
               {
                 "textRuns": [
                   {
-                    "value": "Extra right-fit customers = applicants × the recap-video lift (+22.5 pp, no taglines).",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#3D2B1F"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "If one right-fit customer is worth more than the break-even value, the video pays back.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#3D2B1F"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "A right-fit customer means fewer complaints, higher usage and lower attrition. Set the value with finance before approving.",
-                    "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "12pt",
-                      "color": "#3D2B1F"
-                    }
-                  }
-                ]
-              },
-              {
-                "textRuns": [
-                  {
-                    "value": "All dollar figures are assumptions for planning, not results.",
+                    "value": "How the numbers work. ",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
-                      "color": "#6B5A4E"
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Extra customers choosing the right card = applicants × 22.5 more correct choices per 100 people (the recap-video gain).",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "When the video pays for itself. ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "If each correctly matched customer is worth more than the break-even value, the video covers its cost.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Why a right match may be worth money. ",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Banks often expect better-matched customers to complain less, use the card more and stay longer. This experiment did not measure those outcomes, so agree the value with finance before approving.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#3D2B1F"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "All dollar figures are planning assumptions, not results.",
+                    "textStyle": {
+                      "fontFamily": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#6B5A4E",
+                      "fontStyle": "italic"
                     }
                   }
                 ]

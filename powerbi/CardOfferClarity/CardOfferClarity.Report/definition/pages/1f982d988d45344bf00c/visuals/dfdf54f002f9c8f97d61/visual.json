@@ -487,5 +487,65 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "819b0f29e32f85636b98",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Gender"
+              }
+            },
+            "Property": "Gender"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "34c54effdad6df3bbd5d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Best-card choices"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "18baf9cc374fcbf27b79",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Respondents"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "2d162d19696cbf7d90b0",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Correct-choice rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

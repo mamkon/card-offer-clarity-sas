@@ -493,5 +493,51 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6e0e3957ec466049f137",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim Income"
+              }
+            },
+            "Property": "Income"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e1f6fc26a58c55401497",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Respondents"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "3ee3a44d01bf99837f3d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Correct-choice rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }
