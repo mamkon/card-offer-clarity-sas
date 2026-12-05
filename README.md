@@ -27,7 +27,7 @@ Give the card team a defensible decision: define the KPIs, correct misleading co
 - Tested the video and tagline results, including their interaction, and independently checked the analysis in Python.
 - Rebuilt four survey shares using explicit numerators and denominators; verified the discrepancies against the 2024 SAS code and analysis notes and traced four error types to their decision effects.
 - Processed five million synthetic rows with seed 2026 using KEEP=, indexes with WHERE, PROC SUMMARY NWAY, a hash lookup, and FULLSTIMER. Required all compared rates to stay within one percentage point of the real rates.
-- Exported 15 aggregate CSVs and built a five-page Power BI report whose DAX measures recompute the same KPIs and reconcile to 783 of 1,603.
+- Exported 15 aggregate CSVs and built a seven-page Power BI report whose DAX measures recompute the same KPIs and reconcile to 783 of 1,603.
 
 ## Result
 
@@ -59,7 +59,7 @@ The final SAS run had no execution errors or warnings. FULLSTIMER recorded 1.42 
 
 ## Power BI dashboard
 
-A six-page report for the credit card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
+A seven-page report for the credit card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
 
 | Page | The question it answers |
 | --- | --- |
@@ -67,14 +67,15 @@ A six-page report for the credit card team, saved as a Power BI project in [`pow
 | 2. Why Customers Pick the Wrong Credit Card | Which card terms do people miss? Key takeaways explain APR and fees in plain words. |
 | 3. Business Impact (What-If) | Under our own assumptions, is the video worth its cost? |
 | 4. Who Chooses Well | Do some customer groups need extra help? |
-| 5. Data Quality | Can we trust these numbers? |
-| 6. Decision and Next Steps | What exactly are leaders approving, how will success be measured, and what is still unknown? |
+| 5. Who the Video Helps | Does the recap video work for every customer group, or only some? |
+| 6. Data Quality | Can we trust these numbers? |
+| 7. Decision and Next Steps | What exactly are leaders approving, how will success be measured, and what is still unknown? |
 
 Every chart title states the finding, so a reader can skim the titles alone and get the story.
 
 ### What executives will want to know before approving
 
-The analysis shows what happened in the experiment; page 6 answers what leaders will ask next.
+The analysis shows what happened in the experiment; page 7 answers what leaders will ask next.
 
 | Question | Status | Answer, or how the pilot answers it |
 | --- | --- | --- |
@@ -87,7 +88,7 @@ The analysis shows what happened in the experiment; page 6 answers what leaders 
 | Does the effect last? | Open | One choice moment only. The pilot tracks 90-day outcomes. |
 | Is it compliant and accessible? | Open | Legal review of the video wording, plus captions, a transcript and a French version. |
 
-**The ask on page 6:** a 90-day live test of the recap video on the online credit card application page (half of applicants see it), with a scorecard for right-fit choices, completed applications, complaints and early closures, and calls about rates and fees. Targets are proposals for finance and product to confirm.
+**The ask on page 7:** a 90-day live test of the recap video on the online credit card application page (half of applicants see it), with a scorecard for right-fit choices, completed applications, complaints and early closures, and calls about rates and fees. Targets are proposals for finance and product to confirm.
 
 ### How to read the visuals
 
@@ -109,6 +110,25 @@ Each chart type was chosen for the question it answers, not for decoration.
 **Colour rule across the report:** orange and red bars on page 1 show the tagline groups (red = extra taglines). On page 4, teal = above average, red = below and grey = about average. Net value on page 3 turns green when positive and red when negative.
 
 **Data model:** one fact table (one row per respondent) and seven dimension tables (video, tagline, card chosen, income, education, card holding, gender), linked many-to-one with single-direction filters. All 26 measures sit in a dedicated measures table, grouped into folders. To open the report, update the `DataFile` parameter to your copy of the workbook.
+
+## Who the recap video helps
+
+A follow-up analysis in Python (`python/segment_analysis.py`) asked whether the video works for every customer group. It recomputes the source totals (783 of 1,603) and the card-holding test (p = 0.0010) before reporting new results.
+
+| Group | Correct choices, plain video | Correct choices, recap video | Gain (points) |
+| --- | --- | --- | --- |
+| All respondents | 39.7% | 58.0% | +18.3 |
+| Has a card / No card | 38.0% / 45.2% | 55.4% / 64.7% | +17.3 / +19.6 |
+| Female / Male | 40.4% / 39.1% | 60.2% / 56.0% | +19.8 / +16.9 |
+| Under 25 / 25-34 / 35-44 / 45-54 / 55+ | 31.4% / 41.0% / 46.0% / 44.2% / 35.5% | 55.3% / 59.1% / 61.9% / 59.7% / 49.0% | +23.9 / +18.1 / +15.9 / +15.6 / +13.5 |
+| High school / Some college or associate / Bachelor / Graduate or professional | 36.6% / 38.6% / 37.9% / 51.0% | 53.5% / 57.6% / 59.5% / 60.0% | +16.9 / +19.0 / +21.6 / +9.0 |
+
+- **The video works for every group.** Gains range from 9.0 to 23.9 points; no group gains significantly more (video × group interaction, likelihood-ratio tests: card holding p = 0.75, gender p = 0.54, education p = 0.56, age p = 0.75).
+- **It does not close the cardholder gap.** Both groups rise by similar amounts, so cardholders still need clearer side-by-side comparisons.
+- **Age is weakly associated with choosing well** (p = 0.043): 35-44 highest (53.8%); under-25s (43.8%) and over-55s (41.6%) lowest.
+- **Gender is not significantly associated with choosing well** (50.5% vs 47.4%, p = 0.22).
+
+Rates pool both tagline versions. Age, gender, education and card holding were not randomized, so these are associations. Four respondents with missing or invalid ages are excluded from age results only. Education is grouped into four bands for testing, so its p-value (0.24) differs from the seven-category test in Stage 2.
 
 ## Discrepancies
 
@@ -146,7 +166,7 @@ Existing cardholders' lower observed accuracy is an association. Clearer side-by
 4. Run the entire program. It reruns Stages 1-2 before the Stage 3 survey, synthetic test, and exports. Allow enough WORK disk space for five million rows and indexes.
 5. Review the log for source PASS, reconciliation, survey PASS, synthetic performance PASS, synthetic survey PASS, convergence, and no execution errors. Do not infer success solely from an export note.
 6. Save results and log as HTML. Download the 15 aggregate CSV files from the SAS server's outputs folder into this repository's outputs folder. This checkout includes the saved HTML evidence and all 15 downloaded, validated SAS CSVs.
-7. For independent verification, install `requirements.txt` in your Python environment, then run `python python/verify_kpis.py` from the repository root.
+7. For independent verification, install `requirements.txt` in your Python environment, then run `python python/verify_kpis.py` from the repository root. For the segment analysis (age, gender test, and the video's effect by group), run `python python/segment_analysis.py`.
 8. Open `powerbi/CardOfferClarity/CardOfferClarity.pbip` in Power BI Desktop and set the `DataFile` parameter to your workbook, or rebuild from `powerbi/page_plan.md` and `powerbi/measures.dax`. Build decision pages from whitelisted aggregate CSVs only. The supplied discrepancy CSV contains review metadata; exclude synthetic CSVs from decision visuals.
 
 Raw data belong in ignored `data/raw/credit_card_project.xlsx` for Python and the separate-file SAS import workflow. For separate SAS programs, set the repository root in `sas/01_import_quality.sas` and run `01` through `07` in order in one session. Never commit the raw workbook, respondent-level datasets, real account paths, or SAS project files.
@@ -179,6 +199,7 @@ flowchart TD
 | sas/run_stage_01_02_studio.sas | Combined Stages 1-2 program |
 | sas/run_stage_03_studio.sas | Combined program through Stage 3 |
 | python/verify_kpis.py | Independent counts, grouped KPIs, tests, logistic model, and survey checks |
+| python/segment_analysis.py | Age and gender tests, and the recap video's effect within each customer group (interaction tests) |
 | docs/sas_run_evidence.md | Execution evidence and measured timings |
 | docs/discrepancy_review.md | Existing-report validation and decision effects |
 | docs/methods_and_provenance.md | Statistical interpretation, source attribution, and environment limits |
@@ -191,7 +212,7 @@ flowchart TD
 
 ## Tools
 
-SAS Studio in SAS OnDemand for Academics; SAS DATA steps, PROC SQL, PROC FREQ, PROC LOGISTIC, PROC SUMMARY, indexes, hash objects, and FULLSTIMER; Python with pandas, NumPy, SciPy, statsmodels, and openpyxl; Power BI/DAX design. SAS Enterprise Guide and Power BI Desktop execution are not claimed.
+SAS Studio in SAS OnDemand for Academics; SAS DATA steps, PROC SQL, PROC FREQ, PROC LOGISTIC, PROC SUMMARY, indexes, hash objects, and FULLSTIMER; Python with pandas, NumPy, SciPy, statsmodels, and openpyxl for independent verification and segment testing (chi-square, logistic regression with interaction terms); Power BI Desktop (PBIP) with DAX. SAS Enterprise Guide is not claimed.
 
 ## Reference
 
