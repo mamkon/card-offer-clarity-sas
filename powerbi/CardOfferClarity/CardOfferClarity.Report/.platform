@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Card Offer Clarity"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e3f1b600-def2-45fd-b38c-451b5d265efc"
+  }
+}

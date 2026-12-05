@@ -1,0 +1,1005 @@
+{
+  "compatibilityLevel": 1606,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DataFile\",\"Responses\",\"Dim Video\",\"Dim Tagline\",\"Dim Income\",\"Dim Card Holding\",\"Dim Card Chosen\",\"Dim Education\",\"Dim Gender\",\"Discrepancy review\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-CA",
+    "cultures": [
+      {
+        "name": "en-CA",
+        "linguisticMetadata": {
+          "content": {
+            "Entities": {},
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "DataFile",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Text"
+          }
+        ],
+        "expression": "\"C:\\path\\to\\credit_card_project.xlsx\" meta [IsParameterQuery = true, Type = \"Text\", IsParameterQueryRequired = true]",
+        "kind": "m",
+        "lineageTag": "272e4bb8-d3c9-413c-a4a3-cd8269c2a2d9"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8bdba79b-596c-4b1f-9b90-5219781d2666",
+        "fromColumn": "video",
+        "fromTable": "Responses",
+        "toColumn": "video_code",
+        "toTable": "Dim Video"
+      },
+      {
+        "name": "61d5df28-e1d1-4d6a-afec-ea466fac84bd",
+        "fromColumn": "tagline",
+        "fromTable": "Responses",
+        "toColumn": "tagline_code",
+        "toTable": "Dim Tagline"
+      },
+      {
+        "name": "2949bd14-7ba1-4e90-939b-9ebcc8a4ccdd",
+        "fromColumn": "hh_inc",
+        "fromTable": "Responses",
+        "toColumn": "hh_inc_code",
+        "toTable": "Dim Income"
+      },
+      {
+        "name": "3e26c268-eeeb-42b9-a559-a4138c2a2c75",
+        "fromColumn": "havecard",
+        "fromTable": "Responses",
+        "toColumn": "havecard_code",
+        "toTable": "Dim Card Holding"
+      },
+      {
+        "name": "3e9ccaa3-6010-403a-8b6c-ca0e4518bea2",
+        "fromColumn": "male",
+        "fromTable": "Responses",
+        "toColumn": "male_code",
+        "toTable": "Dim Gender"
+      },
+      {
+        "name": "8ec3d9c8-485b-47ce-ae75-d94f3abf205d",
+        "fromColumn": "chosen_terms",
+        "fromTable": "Responses",
+        "toColumn": "chosen_terms_code",
+        "toTable": "Dim Card Chosen"
+      },
+      {
+        "name": "f290cf67-5617-4459-b3ff-4ec00b66de31",
+        "fromColumn": "highest_ed",
+        "fromTable": "Responses",
+        "toColumn": "highest_ed_code",
+        "toTable": "Dim Education"
+      }
+    ],
+    "sourceQueryCulture": "en-CA",
+    "tables": [
+      {
+        "name": "Responses",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "resp_id",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "cf482bef-6dd1-4330-ad48-b8a87b3028bd",
+            "sourceColumn": "resp_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "video",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "f113596b-a9f5-4dcc-b9e6-29d291fcebf1",
+            "sourceColumn": "video",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "tagline",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "26d31766-a97f-455c-93c3-1e169d26cfd9",
+            "sourceColumn": "tagline",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "chosedom",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "c35f39b5-a83d-45ed-bb88-ac60d996b9b0",
+            "sourceColumn": "chosedom",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "havecard",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "caf5e41d-4f76-4ef9-9c6b-d73e050616a0",
+            "sourceColumn": "havecard",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "male",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "3d9838e5-5a81-45f7-9f82-3088dce6609b",
+            "sourceColumn": "male",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "hh_inc",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "f714ef49-ab40-4395-a9ea-10034ed00594",
+            "sourceColumn": "hh_inc",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "4ce4292a-a51d-4494-8006-c5d8f2d50f69",
+            "sourceColumn": "age",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "easy_choice",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "2cbfecbc-7e67-4a6d-9f61-2f7c94378d05",
+            "sourceColumn": "easy_choice",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "confidence",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "1e1dc639-518e-43d7-b318-8150e7e49a1a",
+            "sourceColumn": "confidence",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_quality_flag",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "0b6654d1-7668-495b-9781-a331e287676d",
+            "sourceColumn": "age_quality_flag",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "age_for_stats",
+            "dataType": "double",
+            "isHidden": true,
+            "lineageTag": "5c42c75b-8bd1-4000-b784-dd2e3ee3f1c9",
+            "sourceColumn": "age_for_stats",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "chosen_terms",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "7a6fff49-2fe4-463c-849d-a5306a4dcbca",
+            "sourceColumn": "chosen_terms",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "highest_ed",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "8f0278f3-3b55-4be3-8944-cd2f70ebc4cd",
+            "sourceColumn": "highest_ed",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age band order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "8ce44aec-a4d7-4a2d-b4f0-4398be5f3217",
+            "sourceColumn": "Age band order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age band",
+            "dataType": "string",
+            "lineageTag": "88d65746-eb2d-47ea-8707-a67b606107b2",
+            "sortByColumn": "Age band order",
+            "sourceColumn": "Age band",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "9ddbfe9b-6cca-4bff-8c6c-b36e4e750de3",
+        "partitions": [
+          {
+            "name": "Responses",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(DataFile), null, true),",
+                "    Sheet = Source{[Item = \"cred_card\", Kind = \"Sheet\"]}[Data],",
+                "    Promoted = Table.PromoteHeaders(Sheet, [PromoteAllScalars = true]),",
+                "    Kept = Table.SelectColumns(Promoted, {\"resp_id\", \"video\", \"tagline\", \"chosedom\", \"havecard\", \"male\", \"hh_inc\", \"age\", \"easy_choice\", \"confidence\", \"chosen_terms\", \"highest_ed\"}),",
+                "    Typed = Table.TransformColumnTypes(Kept, {{\"resp_id\", type text}, {\"video\", type text}, {\"tagline\", type text}, {\"chosedom\", Int64.Type}, {\"havecard\", Int64.Type}, {\"male\", Int64.Type}, {\"hh_inc\", type text}, {\"age\", type number}, {\"easy_choice\", Int64.Type}, {\"confidence\", Int64.Type}, {\"chosen_terms\", type text}, {\"highest_ed\", type text}}),",
+                "    AgeFlag = Table.AddColumn(Typed, \"age_quality_flag\", each if [age] = null or [age] > 100 then 1 else 0, Int64.Type),",
+                "    AgeForStats = Table.AddColumn(AgeFlag, \"age_for_stats\", each if [age_quality_flag] = 1 then null else [age], type nullable number),",
+                "    AgeBandOrder = Table.AddColumn(AgeForStats, \"Age band order\", each if [age_for_stats] = null then 99 else Number.RoundDown([age_for_stats] / 10) * 10, Int64.Type),",
+                "    AgeBand = Table.AddColumn(AgeBandOrder, \"Age band\", each if [age_for_stats] = null then \"Flagged or missing\" else Text.From([Age band order]) & \"s\", type text)",
+                "in",
+                "    AgeBand"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Video",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "video_code",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "4a56ee5f-50fb-41e4-b472-9ab6576071fd",
+            "sourceColumn": "video_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Video",
+            "dataType": "string",
+            "lineageTag": "2186d774-c13c-4c09-8e2a-681518729565",
+            "sortByColumn": "Video order",
+            "sourceColumn": "Video",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Video order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "b4160848-be50-4e45-9df0-ab08c9a870de",
+            "sourceColumn": "Video order",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "32748a25-71e2-48c1-a08d-e061524954ea",
+        "partitions": [
+          {
+            "name": "Dim Video",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siQmFzZWxpbmUiLCAiUGxhaW4gdmlkZW8iLCAxXSwgWyJJbXBsZW1lbnRhbCIsICJSZWNhcCB2aWRlbyIsIDJdXQ==\", BinaryEncoding.Base64)), {\"video_code\", \"Video\", \"Video order\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"video_code\", type text}, {\"Video\", type text}, {\"Video order\", Int64.Type}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Tagline",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "tagline_code",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "b17efe53-b531-4c28-93cb-de7176695d61",
+            "sourceColumn": "tagline_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Tagline",
+            "dataType": "string",
+            "lineageTag": "b330aa7b-31b1-4a1b-b892-915985614869",
+            "sourceColumn": "Tagline",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b70cc19a-9505-4d47-8426-4fdfe203ef1f",
+        "partitions": [
+          {
+            "name": "Dim Tagline",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siTm8gdGFnbGluZXMiLCAiTm8gdGFnbGluZXMiXSwgWyJTdXBlcmZsdW91cyB0YWdsaW5lcyIsICJTdXBlcmZsdW91cyB0YWdsaW5lcyJdXQ==\", BinaryEncoding.Base64)), {\"tagline_code\", \"Tagline\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"tagline_code\", type text}, {\"Tagline\", type text}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Income",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "hh_inc_code",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "55d1572f-93d9-4cc5-91c5-ac9d6cdf09bd",
+            "sourceColumn": "hh_inc_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Income",
+            "dataType": "string",
+            "lineageTag": "b8b50ccb-fb17-4a75-9e6f-ae00fee84152",
+            "sortByColumn": "Income order",
+            "sourceColumn": "Income",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Income order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "642c063e-d1d1-4824-b91a-2275d66473f5",
+            "sourceColumn": "Income order",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b940db92-bc9a-45b1-af63-baa68e9071cc",
+        "partitions": [
+          {
+            "name": "Dim Income",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siVW5kZXIgJDI1LDAwMCIsICJVbmRlciAkMjVrIiwgMV0sIFsiJDI1LDAwMCAtICQ0OSw5OTkiLCAiJDI1ay0kNDlrIiwgMl0sIFsiJDUwLDAwMCAtICQ3NCw5OTkiLCAiJDUway0kNzRrIiwgM10sIFsiJDc1LDAwMCAtICQ5OSw5OTkiLCAiJDc1ay0kOTlrIiwgNF0sIFsiJDEwMCwwMDAgLSAkMTQ5LDk5OSIsICIkMTAway0kMTQ5ayIsIDVdLCBbIiQxNTAsMDAwIG9yIG92ZXIiLCAiJDE1MGsrIiwgNl1d\", BinaryEncoding.Base64)), {\"hh_inc_code\", \"Income\", \"Income order\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"hh_inc_code\", type text}, {\"Income\", type text}, {\"Income order\", Int64.Type}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Card Holding",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "havecard_code",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "5948501d-ca99-4d89-a2d9-0784014f5900",
+            "sourceColumn": "havecard_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Card holding",
+            "dataType": "string",
+            "lineageTag": "d36f1ac7-3383-43c3-9809-c50567573459",
+            "sourceColumn": "Group",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "60d15eb7-6c70-4264-836b-3f17f817904a",
+        "partitions": [
+          {
+            "name": "Dim Card Holding",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1swLCAiTm8gY2FyZCJdLCBbMSwgIkhhcyBhIGNhcmQiXV0=\", BinaryEncoding.Base64)), {\"havecard_code\", \"Group\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"havecard_code\", Int64.Type}, {\"Group\", type text}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Card Chosen",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "chosen_terms_code",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "cffb3a0a-25df-491b-a8f6-328d1f377139",
+            "sourceColumn": "chosen_terms_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Card chosen",
+            "dataType": "string",
+            "lineageTag": "d6d39d14-7b59-499c-b5b1-d0423ecda3af",
+            "sortByColumn": "Card order",
+            "sourceColumn": "Card chosen",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Card order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "b66a83df-1cbf-4d31-868c-256bd62b1e80",
+            "sourceColumn": "Card order",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "1fde9ff2-2884-446d-a3ee-8855bd731e26",
+        "partitions": [
+          {
+            "name": "Dim Card Chosen",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siRG9taW5hbnQgY2FyZCIsICJCZXN0IGNhcmQgKGRvbWluYW50KSIsIDFdLCBbIkFQUiBjYW4gY2hhbmdlIGNhcmQiLCAiQVBSIGNhbiBjaGFuZ2UiLCAyXSwgWyJIaWdoIEFQUiAmIHZhcmlhYmxlIGxpbWl0IGNhcmQiLCAiSGlnaCBBUFIsIHZhcmlhYmxlIGxpbWl0IiwgM10sIFsiSGlnaCBhY3RpdmF0aW9uIGZlZSBjYXJkIiwgIkhpZ2ggYWN0aXZhdGlvbiBmZWUiLCA0XV0=\", BinaryEncoding.Base64)), {\"chosen_terms_code\", \"Card chosen\", \"Card order\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"chosen_terms_code\", type text}, {\"Card chosen\", type text}, {\"Card order\", Int64.Type}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Education",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "highest_ed_code",
+            "dataType": "string",
+            "isHidden": true,
+            "lineageTag": "dee0de94-023b-463b-8dbe-186a0f45372f",
+            "sourceColumn": "highest_ed_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Education",
+            "dataType": "string",
+            "lineageTag": "f2c73f26-2719-4ce1-bc6c-8b8b51ba91e3",
+            "sortByColumn": "Education order",
+            "sourceColumn": "Education",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Education order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "a872ee35-ed4b-4c59-8f6f-7af54dd43425",
+            "sourceColumn": "Education order",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b4e4c3c6-aa50-4263-b5d1-e48873c0845d",
+        "partitions": [
+          {
+            "name": "Dim Education",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siSGlnaCBTY2hvb2wvR0VEIiwgIkhpZ2ggc2Nob29sIiwgMV0sIFsiU29tZSBDb2xsZWdlIiwgIlNvbWUgY29sbGVnZSIsIDJdLCBbIjIteWVhciBEZWdyZWUgKEFBL0FTKSIsICJBc3NvY2lhdGUiLCAzXSwgWyI0LXllYXIgRGVncmVlIChCQS9CUykiLCAiQmFjaGVsb3IiLCA0XSwgWyJNYXN0ZXIncyBEZWdyZWUgKE1BL01TKSIsICJNYXN0ZXIiLCA1XSwgWyJQcm9mZXNzaW9uYWwgRGVncmVlIChNRCwgSkQpIiwgIlByb2Zlc3Npb25hbCIsIDZdLCBbIkRvY3RvcmFsIERlZ3JlZSAoUGhEKSIsICJEb2N0b3JhbCIsIDddXQ==\", BinaryEncoding.Base64)), {\"highest_ed_code\", \"Education\", \"Education order\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"highest_ed_code\", type text}, {\"Education\", type text}, {\"Education order\", Int64.Type}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Dim Gender",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "male_code",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "1f34941d-6c99-4a5e-93c9-b77daa2289ba",
+            "sourceColumn": "male_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gender",
+            "dataType": "string",
+            "lineageTag": "1601af2d-a22f-433d-929a-2402c135b996",
+            "sourceColumn": "Group",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "c2494953-eaab-4c69-9ba6-7074e4345bdb",
+        "partitions": [
+          {
+            "name": "Dim Gender",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1swLCAiRmVtYWxlIl0sIFsxLCAiTWFsZSJdXQ==\", BinaryEncoding.Base64)), {\"male_code\", \"Group\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"male_code\", Int64.Type}, {\"Group\", type text}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Discrepancy review",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Item",
+            "dataType": "string",
+            "lineageTag": "2776d61f-28c7-4a76-810d-73b854562164",
+            "sourceColumn": "Item",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "2024 value",
+            "dataType": "string",
+            "lineageTag": "0af75e53-3aa0-4eb5-9817-66920066adbb",
+            "sourceColumn": "2024 value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Validated value",
+            "dataType": "string",
+            "lineageTag": "d951668b-fc5a-4040-9e12-fcde432f4f51",
+            "sourceColumn": "Validated value",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Root cause",
+            "dataType": "string",
+            "lineageTag": "17d02362-a43c-4814-aba7-114373caa466",
+            "sourceColumn": "Root cause",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Effect on decision",
+            "dataType": "string",
+            "lineageTag": "1e157792-ea8a-4f9d-a9d3-094cebd49329",
+            "sourceColumn": "Effect on decision",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "2885991f-cd29-4e21-9665-2eb7e78a7310",
+        "partitions": [
+          {
+            "name": "Discrepancy review",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.FromText(\"W1siSW5jb21lIiwgIk1pZGRsZSBpbmNvbWUgYmVzdDsgdGFyZ2V0IGxvd2VyIGluY29tZSIsICI0Ny40JS01MS4xJSwgcCA9IDAuOTciLCAiUGVyY2VudGFnZXMgc3dpdGNoZWQgb2ZmLCB0aGVuIG1pc3JlYWQiLCAiRHJvcCBpbmNvbWUgdGFyZ2V0aW5nOyBvbmUgbWVzc2FnZSBmb3IgYWxsIl0sIFsiR2VuZGVyIiwgIk1hbGUgNTEuNSUsIGZlbWFsZSA0OC41JSIsICJGZW1hbGUgNTAuNSUsIG1hbGUgNDcuNCUiLCAiU2hhcmUgb2YgY2hvb3NlcnMgdXNlZCwgbm90IHJhdGUgd2l0aGluIGdyb3VwIiwgIk5vIGNsYWltIHRoYXQgbWVuIGNob29zZSBiZXR0ZXIiXSwgWyJTdXJ2ZXk6IGJvdGggbG93IiwgIjMwLjYlIiwgIjguMCUgKDEyOC8xLDYwMykiLCAiQ29uZGl0aW9uYWwgc2hhcmUgcmVwb3J0ZWQgYXMgam9pbnQ7IGRvdWJsZSByb3VuZGluZyIsICJSZXBvcnQgOC4wJSBqb2ludCwgMzAuNSUgY29uZGl0aW9uYWwiXSwgWyJTdXJ2ZXk6IG5ldXRyYWwgY29uZmlkZW5jZSIsICIxMDAlIGZvdW5kIGl0IGVhc3kiLCAiMTAuMiUgKDIzLzIyNikiLCAiRmlsdGVyZWQgb24gYm90aCBjb25kaXRpb25zIiwgIldpdGhkcmF3IHRoZSAxMDAlIGNsYWltIl0sIFsiVHJlYXRtZW50IGNoYXJ0IiwgIlBFUkNFTlQvMTAwIGJhciBoZWlnaHRzIiwgIjQyLjUlIC8gMzYuOCUgLyA2NS4wJSAvIDUxLjElIiwgIlNoYXJlIG9mIHdob2xlIHNhbXBsZSwgbm90IHJhdGUgcGVyIGdyb3VwIiwgIlJlYnVpbHQgZnJvbSBjb3JyZWN0IGRlbm9taW5hdG9ycyJdXQ==\", BinaryEncoding.Base64)), {\"Item\", \"2024 value\", \"Validated value\", \"Root cause\", \"Effect on decision\"}),",
+                "    Typed = Table.TransformColumnTypes(Source, {{\"Item\", type text}, {\"2024 value\", type text}, {\"Validated value\", type text}, {\"Root cause\", type text}, {\"Effect on decision\", type text}}, \"en-CA\")",
+                "in",
+                "    Typed"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Applicants",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Applicants",
+            "dataType": "int64",
+            "formatString": "#,0",
+            "isNameInferred": false,
+            "lineageTag": "ade43bbc-c144-4de7-9c92-b6b12197ec96",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "70489f51-82c2-44d2-8c16-d1a892864a76",
+        "measures": [
+          {
+            "name": "Applicants value",
+            "expression": "SELECTEDVALUE('Applicants'[Applicants], 10000)",
+            "formatString": "#,0",
+            "lineageTag": "28fe156d-0706-4579-8c24-17b83917f217"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Applicants",
+            "mode": "import",
+            "source": {
+              "expression": "GENERATESERIES(10000, 100000, 5000)",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Video cost",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Video cost",
+            "dataType": "int64",
+            "formatString": "\\$#,0",
+            "isNameInferred": false,
+            "lineageTag": "aa9f8c8a-fc14-492a-af8c-cc4343a5492d",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "7c1f14d4-ca69-4b0b-8a37-4ed0187fc9a4",
+        "measures": [
+          {
+            "name": "Video cost value",
+            "expression": "SELECTEDVALUE('Video cost'[Video cost], 50000)",
+            "formatString": "\\$#,0",
+            "lineageTag": "1d7eaced-c967-4ddb-a402-eb0c12f07ea8"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Video cost",
+            "mode": "import",
+            "source": {
+              "expression": "GENERATESERIES(50000, 200000, 10000)",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Value per customer",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Value per customer",
+            "dataType": "int64",
+            "formatString": "\\$#,0",
+            "isNameInferred": false,
+            "lineageTag": "787fcdd5-055f-4d96-aa57-8633d380c998",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "81c45e6a-0e0f-40ba-b43a-6ede12ce0501",
+        "measures": [
+          {
+            "name": "Value per customer value",
+            "expression": "SELECTEDVALUE('Value per customer'[Value per customer], 50)",
+            "formatString": "\\$#,0",
+            "lineageTag": "490e5ca9-eb3b-4177-bc63-d296838cc509"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Value per customer",
+            "mode": "import",
+            "source": {
+              "expression": "GENERATESERIES(50, 200, 5)",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Value",
+            "dataType": "int64",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "e4da76f5-c771-4e12-9475-0bd69d48174b",
+            "sourceColumn": "[Value]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "024616b1-f4a4-42f9-8cd2-1a16a3dc6b70",
+        "measures": [
+          {
+            "name": "Respondents",
+            "displayFolder": "KPIs",
+            "expression": "COUNTROWS('Responses')",
+            "formatString": "#,0",
+            "lineageTag": "415483cc-c9ab-47dd-b131-4f9063b16d01"
+          },
+          {
+            "name": "Best-card choices",
+            "displayFolder": "KPIs",
+            "expression": "SUM('Responses'[chosedom])",
+            "formatString": "#,0",
+            "lineageTag": "46519900-9eff-426c-b562-3601c7507c4e"
+          },
+          {
+            "name": "Correct-choice rate",
+            "displayFolder": "KPIs",
+            "expression": "DIVIDE([Best-card choices], [Respondents])",
+            "formatString": "0.0%",
+            "lineageTag": "81a05903-9b23-4e06-bbab-d77e93e7887f"
+          },
+          {
+            "name": "Card holding rate",
+            "displayFolder": "KPIs",
+            "expression": "DIVIDE(SUM('Responses'[havecard]), [Respondents])",
+            "formatString": "0.0%",
+            "lineageTag": "17fffa63-5f7b-4354-a8d7-1a22b6aba781"
+          },
+          {
+            "name": "Flagged ages",
+            "displayFolder": "Data quality",
+            "expression": "SUM('Responses'[age_quality_flag])",
+            "formatString": "#,0",
+            "lineageTag": "2c42472a-4dba-4c0b-8a63-60999dc535e4"
+          },
+          {
+            "name": "Reconciliation check",
+            "displayFolder": "Data quality",
+            "expression": "IF(CALCULATE([Respondents], REMOVEFILTERS()) = 1603 && CALCULATE([Best-card choices], REMOVEFILTERS()) = 783, \"PASS\", \"CHECK SOURCE\")",
+            "lineageTag": "c8202b14-2245-4e16-bd3f-a75d58566274"
+          },
+          {
+            "name": "Lift vs plain video (pp)",
+            "displayFolder": "KPIs",
+            "expression": [
+              "VAR cur = [Correct-choice rate]",
+              "VAR base = CALCULATE([Correct-choice rate], 'Dim Video'[Video] = \"Plain video\")",
+              "RETURN IF(HASONEVALUE('Dim Video'[Video]), 100 * (cur - base))"
+            ],
+            "formatString": "+0.0;-0.0;0.0",
+            "lineageTag": "66030893-fea8-40cc-9747-dce901afbc94"
+          },
+          {
+            "name": "Recap lift, no taglines (pp)",
+            "displayFolder": "KPIs",
+            "expression": "100 * (CALCULATE([Correct-choice rate], 'Dim Video'[Video] = \"Recap video\", 'Dim Tagline'[Tagline] = \"No taglines\") - CALCULATE([Correct-choice rate], 'Dim Video'[Video] = \"Plain video\", 'Dim Tagline'[Tagline] = \"No taglines\"))",
+            "formatString": "+0.0\" pp\"",
+            "lineageTag": "e8aaa5e2-d62a-4866-9dfb-bc2d0b5cf946"
+          },
+          {
+            "name": "Mean age",
+            "displayFolder": "Data quality",
+            "expression": "AVERAGE('Responses'[age_for_stats])",
+            "formatString": "0.0\" yrs\"",
+            "lineageTag": "2dedacae-6eca-4470-900b-2a9d7f78b365"
+          },
+          {
+            "name": "Median age",
+            "displayFolder": "Data quality",
+            "expression": "MEDIAN('Responses'[age_for_stats])",
+            "formatString": "0\" yrs\"",
+            "lineageTag": "ee69f594-716b-470c-a1a4-e491f0ad218a"
+          },
+          {
+            "name": "Missing ages",
+            "displayFolder": "Data quality",
+            "expression": "COUNTROWS(FILTER('Responses', ISBLANK('Responses'[age])))",
+            "formatString": "#,0",
+            "lineageTag": "9db5fb78-b60c-469b-af85-fb49b64a9fd2"
+          },
+          {
+            "name": "Ages over 100",
+            "displayFolder": "Data quality",
+            "expression": "COUNTROWS(FILTER('Responses', 'Responses'[age] > 100))",
+            "formatString": "#,0",
+            "lineageTag": "0e711dd5-5f5a-4d90-9138-78cf75dfda0c"
+          },
+          {
+            "name": "Both scores low",
+            "displayFolder": "Survey",
+            "expression": "DIVIDE(CALCULATE([Respondents], 'Responses'[easy_choice] <= 2, 'Responses'[confidence] <= 2), [Respondents])",
+            "formatString": "0.0%",
+            "lineageTag": "5dffee4b-c65c-40ee-94bc-bd0d7c46fd0e"
+          },
+          {
+            "name": "Low confidence given low ease",
+            "displayFolder": "Survey",
+            "expression": "DIVIDE(CALCULATE([Respondents], 'Responses'[easy_choice] <= 2, 'Responses'[confidence] <= 2), CALCULATE([Respondents], 'Responses'[easy_choice] <= 2))",
+            "formatString": "0.0%",
+            "lineageTag": "0362300c-2858-4fe4-a043-1e6f4ae55807"
+          },
+          {
+            "name": "Low ease given low confidence",
+            "displayFolder": "Survey",
+            "expression": "DIVIDE(CALCULATE([Respondents], 'Responses'[easy_choice] <= 2, 'Responses'[confidence] <= 2), CALCULATE([Respondents], 'Responses'[confidence] <= 2))",
+            "formatString": "0.0%",
+            "lineageTag": "a6064d22-6192-4154-81ed-bf8342438c01"
+          },
+          {
+            "name": "High ease given neutral confidence",
+            "displayFolder": "Survey",
+            "expression": "DIVIDE(CALCULATE([Respondents], 'Responses'[easy_choice] >= 5, 'Responses'[confidence] = 4), CALCULATE([Respondents], 'Responses'[confidence] = 4))",
+            "formatString": "0.0%",
+            "lineageTag": "bfb240c0-5b2e-41df-b023-d2df90d95834"
+          },
+          {
+            "name": "Extra right-fit customers",
+            "displayFolder": "What-if",
+            "expression": "[Applicants value] * [Recap lift, no taglines (pp)] / 100",
+            "formatString": "#,0",
+            "lineageTag": "9de69011-7595-4a24-b276-174cb5501708"
+          },
+          {
+            "name": "Value created",
+            "displayFolder": "What-if",
+            "expression": "[Extra right-fit customers] * [Value per customer value]",
+            "formatString": "\\$#,0",
+            "lineageTag": "96dcc40b-4429-4ceb-bd26-4dcf53042e0b"
+          },
+          {
+            "name": "Net impact",
+            "displayFolder": "What-if",
+            "expression": "[Value created] - [Video cost value]",
+            "formatString": "\\$#,0;-\\$#,0",
+            "lineageTag": "5c67d69d-313e-45c9-a758-237c18bde927"
+          },
+          {
+            "name": "Break-even value per customer",
+            "displayFolder": "What-if",
+            "expression": "DIVIDE([Video cost value], [Extra right-fit customers])",
+            "formatString": "\\$#,0.00",
+            "lineageTag": "4c8e927b-cfd3-41da-a2f2-e11cbd3e23d8"
+          },
+          {
+            "name": "ROI",
+            "displayFolder": "What-if",
+            "expression": "DIVIDE([Net impact], [Video cost value])",
+            "formatString": "0%",
+            "lineageTag": "371388e6-fa2f-4867-901b-a5295d1569ec"
+          },
+          {
+            "name": "Share of respondents",
+            "displayFolder": "KPIs",
+            "expression": "DIVIDE([Respondents], CALCULATE([Respondents], ALLSELECTED('Dim Card Chosen')))",
+            "formatString": "0.0%",
+            "lineageTag": "13535d47-fa2c-45a8-9960-e7cf89d51954"
+          },
+          {
+            "name": "Best-case rate",
+            "displayFolder": "KPIs",
+            "expression": "CALCULATE([Correct-choice rate], 'Dim Video'[Video] = \"Recap video\", 'Dim Tagline'[Tagline] = \"No taglines\")",
+            "formatString": "0.0%",
+            "lineageTag": "ff9b0300-403e-42d7-9857-ff4abecc92c2"
+          },
+          {
+            "name": "Overall correct rate",
+            "displayFolder": "KPIs",
+            "expression": "CALCULATE([Correct-choice rate], REMOVEFILTERS('Dim Card Holding'), REMOVEFILTERS('Dim Gender'), REMOVEFILTERS('Dim Income'), REMOVEFILTERS('Dim Education'))",
+            "formatString": "0.0%",
+            "lineageTag": "8ea6ef91-28a8-4a7c-aff8-cc252f8a4f85"
+          },
+          {
+            "name": "Segment colour",
+            "displayFolder": "Colour rules",
+            "expression": [
+              "VAR d = [Correct-choice rate] - [Overall correct rate]",
+              "RETURN SWITCH(TRUE(), d > 0.02, \"#1B7F6B\", d < -0.02, \"#EB001B\", \"#8C8885\")"
+            ],
+            "lineageTag": "1f64ac64-bc8b-4a34-b631-421a97ac0634"
+          },
+          {
+            "name": "Net impact colour",
+            "displayFolder": "Colour rules",
+            "expression": "IF([Net impact] >= 0, \"#1B7F6B\", \"#EB001B\")",
+            "lineageTag": "2b379d85-00b3-496e-9bbf-6883a3e5403c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "expression": "{0}",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
