@@ -27,7 +27,7 @@ Give the card team a defensible decision: define the KPIs, correct misleading co
 - Tested the video and tagline results, including their interaction, and independently checked the analysis in Python.
 - Rebuilt four survey shares using explicit numerators and denominators; verified the discrepancies against the 2024 SAS code and analysis notes and traced four error types to their decision effects.
 - Processed five million synthetic rows with seed 2026 using KEEP=, indexes with WHERE, PROC SUMMARY NWAY, a hash lookup, and FULLSTIMER. Required all compared rates to stay within one percentage point of the real rates.
-- Exported 15 aggregate CSVs and designed Power BI measures and pages. Dashboard implementation remains pending.
+- Exported 15 aggregate CSVs and built a five-page Power BI report whose DAX measures recompute the same KPIs and reconcile to 783 of 1,603.
 
 ## Result
 
@@ -57,11 +57,46 @@ The overall p-value is Pearson; the plain-video p-value is a logistic Wald test.
 
 The final SAS run had no execution errors or warnings. FULLSTIMER recorded 1.42 seconds for synthetic-table creation and 2.77 seconds for index construction. [Execution evidence](docs/sas_run_evidence.md) records the environment and measurement limits.
 
+## Power BI dashboard
+
+A five-page report for the card team, saved as a Power BI project in [`powerbi/CardOfferClarity`](powerbi/CardOfferClarity). [Open the full report as a PDF](powerbi/export/card-offer-clarity-report.pdf).
+
+| Page | The question it answers |
+| --- | --- |
+| 1. Executive Summary | Does the recap video help customers pick the best card, and what should we do? Includes a short case analysis of how customers choose a card. |
+| 2. Why Customers Pick the Wrong Card | Which card terms do people miss? Key takeaways explain APR and fees in plain words. |
+| 3. Business Impact (What-If) | Under our own assumptions, is the video worth its cost? |
+| 4. Who Chooses Well | Do some customer groups need extra help? |
+| 5. Data Quality | Can we trust these numbers? |
+
+Every chart title states the finding, so a reader can skim the titles alone and get the story.
+
+### How to read the visuals
+
+Each chart type was chosen for the question it answers, not for decoration.
+
+| Visual | Where | What it shows | Why this visual |
+| --- | --- | --- | --- |
+| **KPI cards** | Pages 1, 3, 5 | One headline number each: 48.8% picked the best card, 65.0% in the best group, +22.5 points from the recap video | Executives get the answer in seconds, before reading any chart. |
+| **Bar chart with a dashed line** | Page 1 | The four test groups side by side on the same 0–100% scale | Bars make group comparisons easy. The fixed scale stops small gaps looking dramatic. The dashed line marks today's approach (the control), so anything to its right is an improvement. |
+| **100% stacked column chart** | Page 2 | Each bar is one group split into the four cards people picked | It shows *which mistake* people made, not just how many. Every bar is the same height, so groups compare fairly whatever their size. |
+| **What-if sliders and cards** | Page 3 | Applicants, video cost and value per customer, with the results updating as you change them | Finance can test its own assumptions without a new analysis. Assumptions stay separate from the experiment's results. |
+| **Two-bar column chart** | Page 3 | Value created vs the video's cost | One comparison, one answer: does the value beat the cost? |
+| **Column charts with a colour rule** | Page 4 | Correct-choice rate by card holding, gender and education | Teal means above the overall rate, red means below, grey means about the same. Read the colour first; the numbers confirm it. The dashed line marks the overall 48.8%. |
+| **Line chart** | Page 4 | Correct-choice rate across income bands, lowest to highest | Income has a natural order, and a line shows the trend across it. A flat line says income makes no real difference. |
+| **Histogram (age bands)** | Page 5 | How many respondents fall in each age band | Shows who is in the sample at a glance (mostly people in their 20s and 30s), so readers know whom the results describe. |
+| **Tables** | Page 5 | The 2024 figure vs the corrected figure, and why each error happened | Used only where exact values matter more than patterns. |
+| **Slicers (filters)** | Pages 2–4 | Card holding, income and gender | Let a reader check whether a finding holds for one group. |
+
+**Colour rule across the report:** orange and red bars on page 1 show the tagline groups (red = extra taglines). On page 4, teal = above average, red = below and grey = about average. Net value on page 3 turns green when positive and red when negative.
+
+**Data model:** one fact table (one row per respondent) and seven dimension tables (video, tagline, card chosen, income, education, card holding, gender), linked many-to-one with single-direction filters. All 26 measures sit in a dedicated measures table, grouped into folders. To open the report, update the `DataFile` parameter to your copy of the workbook.
+
 ## Discrepancies
 
 The [discrepancy review](docs/discrepancy_review.md) traces the reported errors to denominator and interpretation problems:
 
-- Sex percentages described the composition of best-card choosers rather than accuracy within each sex.
+- Gender percentages described the composition of best-card choosers rather than accuracy within each gender.
 - Income percentages were suppressed, and the analysis notes nevertheless claimed an income advantage. The recommendation to target lower-income customers was unsupported by these data.
 - The reported 30.6% joint survey share used a conditional denominator. The joint share is 8.0%. The 30.6% versus 30.5% difference is resolved as double rounding: 128/419 is approximately 30.549%, which rounds directly to 30.5%; first rounding to 30.55% and then to one decimal gives 30.6%.
 - Filtering on both survey conditions produced a mechanical 100%; the intended conditional share is 23/226 = 10.2%.
@@ -79,11 +114,11 @@ Existing cardholders' lower observed accuracy is an association. Clearer side-by
 - A single choice moment, with no long-term usage, fees paid, retention, or conversion outcomes.
 - Both video groups watched a video; this does not test video versus no video.
 - Self-reported survey items.
-- Card holding, sex, and income were not randomized; associations do not establish causes.
+- Card holding, gender (recorded as binary in the source survey), and income were not randomized; associations do not establish causes.
 - No significant income association does not prove equivalence or exclude every subgroup interaction.
 - Source review verifies code and analysis notes; the historical rendered report was not inspected. See [provenance details](docs/methods_and_provenance.md).
 - Synthetic resampling adds no evidence and does not reproduce a multi-source enterprise warehouse.
-- Power BI measures and the page plan are authored but have not run in Power BI Desktop.
+- The Power BI report runs locally in Power BI Desktop and is not published to the Power BI service. Its dollar figures are planning assumptions, not results.
 
 ## How to run in SAS Studio
 
@@ -94,7 +129,7 @@ Existing cardholders' lower observed accuracy is an association. Clearer side-by
 5. Review the log for source PASS, reconciliation, survey PASS, synthetic performance PASS, synthetic survey PASS, convergence, and no execution errors. Do not infer success solely from an export note.
 6. Save results and log as HTML. Download the 15 aggregate CSV files from the SAS server's outputs folder into this repository's outputs folder. This checkout includes the saved HTML evidence and all 15 downloaded, validated SAS CSVs.
 7. For independent verification, install `requirements.txt` in your Python environment, then run `python python/verify_kpis.py` from the repository root.
-8. Follow `powerbi/page_plan.md` and use `powerbi/measures.dax`. Build decision pages from whitelisted aggregate CSVs only. The supplied discrepancy CSV contains review metadata; exclude synthetic CSVs from decision visuals.
+8. Open `powerbi/CardOfferClarity/CardOfferClarity.pbip` in Power BI Desktop and set the `DataFile` parameter to your workbook, or rebuild from `powerbi/page_plan.md` and `powerbi/measures.dax`. Build decision pages from whitelisted aggregate CSVs only. The supplied discrepancy CSV contains review metadata; exclude synthetic CSVs from decision visuals.
 
 Raw data belong in ignored `data/raw/credit_card_project.xlsx` for Python and the separate-file SAS import workflow. For separate SAS programs, set the repository root in `sas/01_import_quality.sas` and run `01` through `07` in order in one session. Never commit the raw workbook, respondent-level datasets, real account paths, or SAS project files.
 

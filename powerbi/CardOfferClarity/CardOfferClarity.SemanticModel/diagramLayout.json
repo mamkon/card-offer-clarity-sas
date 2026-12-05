@@ -1,0 +1,191 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 560,
+            "y": 300
+          },
+          "nodeIndex": "Responses",
+          "nodeLineageTag": "9ddbfe9b-6cca-4bff-8c6c-b36e4e750de3",
+          "size": {
+            "height": 380,
+            "width": 260
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 180,
+            "y": 40
+          },
+          "nodeIndex": "Dim Video",
+          "nodeLineageTag": "32748a25-71e2-48c1-a08d-e061524954ea",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 570,
+            "y": 40
+          },
+          "nodeIndex": "Dim Tagline",
+          "nodeLineageTag": "b70cc19a-9505-4d47-8426-4fdfe203ef1f",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 960,
+            "y": 40
+          },
+          "nodeIndex": "Dim Card Chosen",
+          "nodeLineageTag": "1fde9ff2-2884-446d-a3ee-8855bd731e26",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 120,
+            "y": 330
+          },
+          "nodeIndex": "Dim Income",
+          "nodeLineageTag": "b940db92-bc9a-45b1-af63-baa68e9071cc",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 120,
+            "y": 560
+          },
+          "nodeIndex": "Dim Education",
+          "nodeLineageTag": "b4e4c3c6-aa50-4263-b5d1-e48873c0845d",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 1020,
+            "y": 330
+          },
+          "nodeIndex": "Dim Card Holding",
+          "nodeLineageTag": "60d15eb7-6c70-4264-836b-3f17f817904a",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1020,
+            "y": 560
+          },
+          "nodeIndex": "Dim Gender",
+          "nodeLineageTag": "c2494953-eaab-4c69-9ba6-7074e4345bdb",
+          "size": {
+            "height": 150,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 40
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "024616b1-f4a4-42f9-8cd2-1a16a3dc6b70",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 200
+          },
+          "nodeIndex": "Applicants",
+          "nodeLineageTag": "70489f51-82c2-44d2-8c16-d1a892864a76",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 340
+          },
+          "nodeIndex": "Video cost",
+          "nodeLineageTag": "7c1f14d4-ca69-4b0b-8a37-4ed0187fc9a4",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 10
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 480
+          },
+          "nodeIndex": "Value per customer",
+          "nodeLineageTag": "81c45e6a-0e0f-40ba-b43a-6ede12ce0501",
+          "size": {
+            "height": 120,
+            "width": 234
+          },
+          "zIndex": 11
+        },
+        {
+          "location": {
+            "x": 1380,
+            "y": 620
+          },
+          "nodeIndex": "Discrepancy review",
+          "nodeLineageTag": "2885991f-cd29-4e21-9665-2eb7e78a7310",
+          "size": {
+            "height": 190,
+            "width": 234
+          },
+          "zIndex": 12
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,55 @@
+{
+  "name": "Card Offer Clarity - Warm card palette",
+  "dataColors": [
+    "#FF5F00",
+    "#EB001B",
+    "#F79E1B",
+    "#3D2B1F",
+    "#8C8885",
+    "#FFC46B"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#3D2B1F",
+  "tableAccent": "#FF5F00",
+  "good": "#F79E1B",
+  "neutral": "#ECE6DE",
+  "bad": "#EB001B",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#3D2B1F"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#3D2B1F"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#6B5A4E"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 32,
+      "color": "#3D2B1F"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAF7F2"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
