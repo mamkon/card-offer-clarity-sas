@@ -233,6 +233,22 @@
             "sortByColumn": "Age band order",
             "sourceColumn": "Age band",
             "summarizeBy": "none"
+          },
+          {
+            "name": "Age group order",
+            "dataType": "int64",
+            "isHidden": true,
+            "lineageTag": "74878cbb-3aeb-467c-85f9-5de8de455089",
+            "sourceColumn": "Age group order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Age group",
+            "dataType": "string",
+            "lineageTag": "ff87f6e4-cd1e-4e72-90cd-03b2c7a74b69",
+            "sortByColumn": "Age group order",
+            "sourceColumn": "Age group",
+            "summarizeBy": "none"
           }
         ],
         "lineageTag": "9ddbfe9b-6cca-4bff-8c6c-b36e4e750de3",
@@ -251,9 +267,11 @@
                 "    AgeFlag = Table.AddColumn(Typed, \"age_quality_flag\", each if [age] = null or [age] > 100 then 1 else 0, Int64.Type),",
                 "    AgeForStats = Table.AddColumn(AgeFlag, \"age_for_stats\", each if [age_quality_flag] = 1 then null else [age], type nullable number),",
                 "    AgeBandOrder = Table.AddColumn(AgeForStats, \"Age band order\", each if [age_for_stats] = null then 99 else Number.RoundDown([age_for_stats] / 10) * 10, Int64.Type),",
-                "    AgeBand = Table.AddColumn(AgeBandOrder, \"Age band\", each if [age_for_stats] = null then \"Flagged or missing\" else Text.From([Age band order]) & \"s\", type text)",
+                "    AgeBand = Table.AddColumn(AgeBandOrder, \"Age band\", each if [age_for_stats] = null then \"Flagged or missing\" else Text.From([Age band order]) & \"s\", type text),",
+                "    AgeGroupOrder = Table.AddColumn(AgeBand, \"Age group order\", each if [age_for_stats] = null then null else if [age_for_stats] <= 24 then 1 else if [age_for_stats] <= 34 then 2 else if [age_for_stats] <= 44 then 3 else if [age_for_stats] <= 54 then 4 else 5, Int64.Type),",
+                "    AgeGroup = Table.AddColumn(AgeGroupOrder, \"Age group\", each if [age_for_stats] = null then null else {\"Under 25\", \"25-34\", \"35-44\", \"45-54\", \"55+\"}{[Age group order] - 1}, type text)",
                 "in",
-                "    AgeBand"
+                "    AgeGroup"
               ],
               "type": "m"
             }
@@ -969,7 +987,7 @@
           {
             "name": "Overall correct rate",
             "displayFolder": "KPIs",
-            "expression": "CALCULATE([Correct-choice rate], REMOVEFILTERS('Dim Card Holding'), REMOVEFILTERS('Dim Gender'), REMOVEFILTERS('Dim Income'), REMOVEFILTERS('Dim Education'))",
+            "expression": "CALCULATE([Correct-choice rate], REMOVEFILTERS('Dim Card Holding'), REMOVEFILTERS('Dim Gender'), REMOVEFILTERS('Dim Income'), REMOVEFILTERS('Dim Education'), REMOVEFILTERS('Responses'[Age group], 'Responses'[Age group order]))",
             "formatString": "0.0%",
             "lineageTag": "8ea6ef91-28a8-4a7c-aff8-cc252f8a4f85"
           },
@@ -987,6 +1005,13 @@
             "displayFolder": "Colour rules",
             "expression": "IF([Net impact] >= 0, \"#1B7F6B\", \"#EB001B\")",
             "lineageTag": "2b379d85-00b3-496e-9bbf-6883a3e5403c"
+          },
+          {
+            "name": "Correct-choice rate (valid age)",
+            "displayFolder": "KPIs",
+            "expression": "IF(ISBLANK(SELECTEDVALUE('Responses'[Age group])), BLANK(), [Correct-choice rate])",
+            "formatString": "0.0%",
+            "lineageTag": "620eca10-7644-4792-b91e-4bd5f6448f81"
           }
         ],
         "partitions": [
